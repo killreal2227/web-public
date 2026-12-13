@@ -444,7 +444,7 @@ img,svg{display:block;max-width:100%}
 <script src="../troitsk-page.js?v=b9d0022178" defer></script>
 <link rel="stylesheet" href="../troitsk-enrolment.css?v=7d8fba89d0"><script src="../troitsk-enrolment.js?v=a25dc82eac" defer></script>
 <link rel="stylesheet" href="../cta.css?v=81474f4b21">
-<link rel="stylesheet" href="../typography.css?v=e247e4a699">
+<link rel="stylesheet" href="../typography.css?v=865e1b69dc">
 </head>
 <body data-city="kaluga" data-contact-phone="+7 (920) 098-80-03">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
@@ -707,6 +707,10 @@ img,svg{display:block;max-width:100%}
         </fieldset>
         <label class="lead-honeypot" aria-hidden="true" inert>Ваш сайт<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="form-status" id="leadStatus" role="status" aria-live="polite"></p>
+        <label class="lead-permission" for="leadPermission">
+          <input id="leadPermission" type="checkbox" required>
+          <span>Я согласен(на) на обработку данных, чтобы со мной связались</span>
+        </label>
         <div class="send">
           <div class="action-pane">
             <button class="btn lead-submit tz-cta tz-cta--standard" type="submit" id="submitBtn"><span class="tz-cta-label">Отправить заявку</span><i class="tz-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></i></button>

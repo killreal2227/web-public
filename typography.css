@@ -135,6 +135,28 @@ body:is(.home-page,[data-city]) .home-footer .footer-tagline,
   font-family:var(--brand-font);
 }
 
+.lead-modal .sheet .lead-permission {
+  display:flex;
+  align-items:flex-start;
+  gap:.65em;
+  margin-block:.6em;
+  font-size:var(--type-detail);
+  line-height:var(--leading-detail);
+  cursor:pointer;
+}
+
+.lead-modal .sheet #leadPermission {
+  appearance:auto;
+  flex:none;
+  width:1.15em;
+  height:1.15em;
+  margin:.1em 0 0;
+  padding:0;
+  accent-color:var(--bord);
+  font:inherit;
+  cursor:pointer;
+}
+
 body[data-city] #dirs .card[data-disclosure] .name {
   font-size:var(--type-section)!important;
   line-height:var(--leading-section)!important;
