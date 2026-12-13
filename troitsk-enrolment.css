@@ -826,3 +826,33 @@ body[data-city] #hero :is(.kicker,h1,.lead,.hero-actions) {
  }
  body[data-city] #hero > :first-child { row-gap:22px; }
 }
+
+@media (max-width:680px) {
+ body[data-city] #top .header-identity {
+  scale:.75;
+  transform-origin:left center;
+ }
+
+ body[data-city] #top .top-right {
+  scale:.75;
+  transform-origin:right center;
+ }
+
+ body[data-city] #top .header-call {
+  position:relative;
+ }
+
+ body[data-city] #top .header-call::before {
+  content:"";
+  position:absolute;
+  inset:calc(-14px * var(--touch-ui-factor,1)) calc(-21px * var(--touch-ui-factor,1)) calc(-14px * var(--touch-ui-factor,1)) calc(-6px * var(--touch-ui-factor,1));
+ }
+}
+
+@layer cta {
+ @media (max-width:680px) {
+  body[data-city] #top .header-enrol.tz-cta--compact::after {
+   inset:calc(-12px * var(--touch-ui-factor,1)) 0!important;
+  }
+ }
+}
