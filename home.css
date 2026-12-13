@@ -405,3 +405,21 @@ body.home-page .footer-bottom nav a { line-height:inherit; }
     padding-bottom:calc(16px * var(--touch-ui-factor,1));
   }
 }
+
+@media (max-width:680px) {
+  body.home-page .home-header .home-brand {
+    scale:.75;
+    transform-origin:left center;
+  }
+
+  body.home-page .home-header .home-branch .branch-btn {
+    scale:.75;
+    transform-origin:right center;
+  }
+
+  body.home-page .home-header .home-branch .branch-btn::after {
+    content:"";
+    position:absolute;
+    inset:calc(-8px * var(--touch-ui-factor,1)) 0;
+  }
+}
