@@ -398,3 +398,10 @@ body.home-page .footer-bottom nav a { line-height:inherit; }
   body.home-page .footer-bottom > span,
   body.home-page .footer-bottom nav { font-size:11px; line-height:16px; }
 }
+
+@media (max-width:680px) {
+  body.home-page > main#main { justify-content:flex-end; }
+  body.home-page > main#main .home-gateway {
+    padding-bottom:calc(16px * var(--touch-ui-factor,1));
+  }
+}
