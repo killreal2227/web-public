@@ -433,7 +433,7 @@ img,svg{display:block;max-width:100%}
 .foot-legal a{font-size:15px}
 </style>
 <link rel="stylesheet" href="../experience.css?v=293cb0da31">
-<script src="../lead-viewport.js?v=3dd3ecfc39" defer></script><script src="../lead-config.js?v=4995ae54fa" defer></script><script src="../lead-client.js?v=591493027b" defer></script><script src="../lead-form.js?v=1d7de6c174" defer></script>
+<script src="../lead-viewport.js?v=3dd3ecfc39" defer></script><script src="../lead-config.js?v=4995ae54fa" defer></script><script src="../lead-client.js?v=591493027b" defer></script><script src="../lead-form.js?v=dd6bdd0eb3" defer></script>
 <link rel="stylesheet" href="../form.css?v=39cbe2627b">
 <link rel="stylesheet" href="../city-ui.css?v=9d83da0cd3"><script src="../city-ui.js?v=0736c1ff95" defer></script>
 <script src="../button-labels.js?v=831480a973" defer></script>
@@ -443,8 +443,8 @@ img,svg{display:block;max-width:100%}
 <link rel="stylesheet" href="../brand.css?v=f24187b065">
 <script src="../troitsk-page.js?v=b9d0022178" defer></script>
 <link rel="stylesheet" href="../troitsk-enrolment.css?v=e5c612f0a2"><script src="../troitsk-enrolment.js?v=a25dc82eac" defer></script>
-<link rel="stylesheet" href="../cta.css?v=b981490c19">
-<link rel="stylesheet" href="../typography.css?v=e247e4a699">
+<link rel="stylesheet" href="../cta.css?v=003bc01ff7">
+<link rel="stylesheet" href="../typography.css?v=f9d0bc96b3">
 </head>
 <body data-city="kaluga" data-contact-phone="+7 (920) 098-80-03">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
@@ -707,10 +707,13 @@ img,svg{display:block;max-width:100%}
         </fieldset>
         <label class="lead-honeypot" aria-hidden="true" inert>Ваш сайт<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="form-status" id="leadStatus" role="status" aria-live="polite"></p>
+        <div class="lead-permission">
+          <input id="leadPermission" type="checkbox" aria-labelledby="leadPermissionText" required>
+          <span id="leadPermissionText"><label for="leadPermission">Даю согласие</label> на <a href="../documents/#consent" data-lead-document>обработку персональных данных</a> и принимаю <a href="../documents/#privacy" data-lead-document>политику конфиденциальности</a>.</span>
+        </div>
         <div class="send">
           <div class="action-pane">
-            <button class="btn lead-submit tz-cta tz-cta--standard" type="submit" id="submitBtn"><span class="tz-cta-label">Отправить заявку</span><i class="tz-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></i></button>
-            <p class="lead-consent"><a class="lead-reassurance" href="../documents/#privacy" data-policy-url="../documents/#privacy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Ваши данные<span class="reassurance-break"></span> в безопасности</span></a></p>
+            <button class="btn lead-submit tz-cta tz-cta--standard" type="submit" id="submitBtn" disabled><span class="tz-cta-label">Отправить заявку</span><i class="tz-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></i></button>
           </div>
           <div class="action-pane">
             <a class="btn lead-call tz-cta tz-cta--standard" href="tel:+79200988003" aria-label="Позвонить по номеру +7 (920) 098-80-03"><span class="tz-cta-label">Позвонить</span><i class="tz-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3 4 5c-2 3 2 9 6 13s8 4 10 1l1-3-5-3-2 2c-2-1-4-3-5-5l2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></i></a>

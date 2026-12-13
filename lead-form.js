@@ -264,6 +264,8 @@ function maskPhone(el){
 maskPhone(phone);
   const normalisePhone=value=>{let digits=value.replace(/\D/g,'');if(digits[0]==='8')digits='7'+digits.slice(1);if(digits.length===10)digits='7'+digits;return /^7\d{10}$/.test(digits)?'+'+digits:null;};
   phone.addEventListener('input',()=>phone.setCustomValidity(''));
+  const permission=$('#leadPermission');
+  permission.addEventListener('change',()=>{button.disabled=sending||!permission.checked;});
   form.addEventListener('input',()=>{if(!sending)status.textContent='';});
   function showSuccess(){
     modal.classList.add('is-success');sheet.style.zoom='';sheet.style.width='';sheet.style.maxWidth='';sheet.style.maxHeight='';form.hidden=true;success.hidden=false;sheet.setAttribute('aria-labelledby','doneText');formArt.stop();status.textContent='';pending=null;
@@ -271,7 +273,7 @@ maskPhone(phone);
     document.dispatchEvent(new CustomEvent('tz:lead-success'));
   }
   form.addEventListener('submit',async event=>{
-    event.preventDefault();if(sending)return;
+    event.preventDefault();if(sending||!permission.checked)return;
     const normalized=normalisePhone(phone.value);
     if(!normalized){phone.setCustomValidity('Введи номер из 11 цифр, начиная с +7 или 8.');phone.reportValidity();return;}
     if(!form.reportValidity())return;
@@ -290,7 +292,7 @@ maskPhone(phone);
       await window.TZLeadClient.submit(submission);
       showSuccess();
     }catch(error){status.textContent=error.publicMessage||'Не удалось сохранить заявку. Попробуйте ещё раз или позвоните в школу.';}
-    finally{sending=false;button.disabled=false;}
+    finally{sending=false;button.disabled=!permission.checked;}
   });
   for(const field of [form.elements.name,form.elements.surname]){
     field.addEventListener('input',event=>{field.setCustomValidity('');if(!event.isComposing)capitalize(field);});
@@ -303,19 +305,19 @@ maskPhone(phone);
     if(typeof start==='number')field.setSelectionRange(start,end);
   }
 
-  const policy=$('.lead-reassurance');
-  if(policy&&(standalone||pageCity)){
-    const url=new URL(policy.href);
+  if(standalone||pageCity){
     const code=standalone?location.search.slice(1):'';
     const formKey=[pageCity,code].filter(Boolean).join('-');
-    url.searchParams.set('form',formKey);
-    policy.href=url.href;
-    policy.removeAttribute('target');
-    if(!standalone)policy.addEventListener('click',event=>{
-      if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-      const current=new URL(location.href);
-      current.searchParams.set('open','1');
-      history.replaceState(history.state,'',current);
+    $$('[data-lead-document]').forEach(link=>{
+      const url=new URL(link.href);
+      url.searchParams.set('form',formKey);
+      link.href=url.href;
+      if(!standalone)link.addEventListener('click',event=>{
+        if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        const current=new URL(location.href);
+        current.searchParams.set('open','1');
+        history.replaceState(history.state,'',current);
+      });
     });
   }
   if(standalone||(pageCity&&location.search?.includes('open=1')&&new URLSearchParams(location.search).get('open')==='1'))open();
