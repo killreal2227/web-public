@@ -61,8 +61,27 @@ body[data-city] #dirs .card.actor::after { inset:0; }
 @media (max-width:680px) {
   body.home-page .home-header .home-brand,
   body[data-city] #top .header-identity .brand { --brand-logo-width:130px; }
-  body.home-page > main { justify-content:center; min-height:0; }
-  body.home-page .home-gateway { padding-top:clamp(28px,6svh,64px); }
+  body.home-page > main { min-height:0; }
+  body.home-page .home-gateway {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    padding-top:clamp(28px,6svh,64px);
+  }
+  body.home-page .city-choice { margin-top:auto; }
+  body.home-page .home-header {
+    min-height:calc(64px * var(--touch-ui-factor,1));
+    padding:0 calc(16px * var(--touch-ui-factor,1));
+  }
+  body.home-page .home-header .header-actions .home-branch .branch-btn {
+    width:calc(132px * var(--touch-ui-factor,1));
+    min-height:calc(44px * var(--touch-ui-factor,1));
+    padding-inline:calc(12px * var(--touch-ui-factor,1)) calc(24px * var(--touch-ui-factor,1));
+  }
+  body.home-page .home-header .home-branch-list {
+    top:100%;
+    right:calc(16px * var(--touch-ui-factor,1));
+  }
   [data-scaled-phone] body.home-page .home-header .home-brand,
   [data-scaled-phone] body[data-city] #top .header-identity .brand {
     --brand-logo-width:calc(130px * var(--touch-ui-factor));
